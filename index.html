@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소장처 권리 안내소 · Holding Rights Desk</title>
+<meta name="description" content="소장처별 인용 조건과 출처 표기를 게시하는 공개 사이트. 다른 사이트의 에이전트가 이 네트워크를 불러 소장처 권리를 확인합니다. 텍스트는 CC BY 4.0, 이미지는 소장처 동의 필요.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">印</span>
+      <span class="brand-name">소장처 권리 안내소<small>Holding Rights Desk</small></span></div>
+    <nav class="masthead-links" aria-label="바로가기">
+      <a href="#check">조건 검사</a>
+      <a href="#holders">소장처</a>
+      <a href="#assistant">에이전트</a>
+      <a href="agent-manifest.json">매니페스트</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <p class="kicker">다른 사이트가 물어보는 곳</p>
+  <h1>무엇을 실어도 되는지는<br>소장처가 정합니다.</h1>
+  <p class="lede">
+    이 안내소는 한국학중앙연구원 한국고문서자료관이 공개한 <strong>이용 조건</strong>만 게시합니다.
+    텍스트는 출처를 밝히면 <strong>CC BY 4.0</strong>으로 인용할 수 있고, 문서 이미지는 <strong>소장처의 동의</strong>가 필요합니다.
+    판독 데스크 같은 다른 사이트의 에이전트는 방문자가 허락한 뒤 이 네트워크를 불러, 카드에 인쇄할 출처 표기와 이미지 조건을 확인합니다.
+  </p>
+  <dl class="stats">
+    <div><dt>게시한 소장처</dt><dd id="stat-holders">7</dd></div>
+    <div><dt>데이터셋 전체 소장처</dt><dd>131</dd></div>
+    <div><dt>데이터셋 문서</dt><dd>726</dd></div>
+    <div><dt>공개 범위</dt><dd>텍스트·조건</dd></div>
+  </dl>
+</section>
+
+<section id="check" class="panel">
+  <h2>인용 조건 검사</h2>
+  <p class="hint">소장처와 쓰임을 고르면, 이 페이지의 코드가 조건과 출처 표기를 정합니다. 모델은 여기에 관여하지 않고, AI 키도 필요 없습니다.</p>
+  <div class="check-grid">
+    <label class="field"><span>소장처</span>
+      <select id="holder-select"></select>
+    </label>
+    <fieldset class="field uses">
+      <legend>쓰임</legend>
+      <label><input id="use-text" type="checkbox" checked> 텍스트 인용</label>
+      <label><input id="use-image" type="checkbox"> 문서 이미지</label>
+    </fieldset>
+    <button id="check-btn" class="primary" type="button">조건 확인</button>
+  </div>
+  <div id="verdict" class="verdict" aria-live="polite"></div>
+</section>
+
+<section id="holders" class="panel">
+  <h2>게시한 소장처</h2>
+  <p class="hint">이 안내소가 조건을 게시한 소장처입니다. 데이터셋의 나머지 소장처는 아직 게시하지 않았고, 그 사실을 그대로 말합니다.</p>
+  <ul id="holder-list" class="holder-list"></ul>
+</section>
+
+<section id="rules" class="panel rules">
+  <h2>게시한 규칙</h2>
+  <div class="rules-grid">
+    <div><h3>텍스트</h3><p id="rule-text">—</p></div>
+    <div><h3>이미지</h3><p id="rule-image">—</p></div>
+    <div><h3>출처 표기</h3><p><code id="rule-credit">—</code></p></div>
+    <div><h3>데이터 지문</h3><p><code id="rule-fingerprint">—</code></p></div>
+  </div>
+</section>
+
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+  <h2 id="assistant-heading">권리 안내 에이전트</h2>
+  <p>어떤 소장처 자료를 무엇에 써도 되는지, 카드에 어떤 출처 표기를 넣어야 하는지 답합니다. 허락을 대신하지는 않습니다.</p>
+  <p class="assistant-note">보내는 메시지는 아래에서 고른 LLM 제공자에게 전송됩니다. 이 사이트는 모델 비용을 대지 않습니다.</p>
+  <p id="assistant-status" role="status">에이전트를 연결하는 중… 이 문장이 그대로 남으면 에이전트를 불러오지 못한 것이고, 페이지는 그대로 쓸 수 있습니다.</p>
+  <div id="agent-app">
+    <div data-ns-slot="header"></div>
+    <div class="assistant-panels">
+      <div data-ns-slot="chat"></div>
+      <div data-ns-slot="agents"></div>
+    </div>
+    <div data-ns-slot="settings"></div>
+  </div>
+</section>
+
+<footer class="colophon">
+  <p>송창기 · Open Agentic Web Challenge 2026 출품작. <a href="https://changgi.github.io/reading-desk/">판독 데스크</a>가 이 네트워크를 부릅니다.</p>
+</footer>
+</main>
+
+<script type="module" src="script.js"></script>
+<script type="module" src="site.js"></script>
+</body>
+</html>

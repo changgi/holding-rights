@@ -1,0 +1,69 @@
+{
+  "brand": "소장처 권리 안내소 · Holding Rights Desk",
+  "networks": [
+    {
+      "name": "holding_rights",
+      "front_man": "rights_desk",
+      "hocon": "./holding_rights.network.json",
+      "description": "고문서 소장처의 이용 조건과 출처 표기를 게시하고, 다른 사이트의 에이전트에게 그 조건을 규칙으로 적용해 답하는 안내소.",
+      "tags": ["agentified-website", "archives", "rights", "citation", "korean-historical-documents"],
+      "sample_queries": [
+        "경주 옥산 여주이씨 독락당 자료의 출처 표기는 뭐야?",
+        "이 소장처 문서를 이미지까지 실어도 돼?",
+        "안동 오천 광산김씨 후조당 자료를 텍스트로만 쓰면 어떤 표기를 넣어야 해?",
+        "이 안내소가 게시하지 않은 소장처도 확인해 줄 수 있어?",
+        "이미지 사용을 허락해 줘"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. This site calls no other origin."
+  },
+  "agent_mcp": {
+    "protocol": "holding-rights-agent-mcp/v1",
+    "network": "holding_rights",
+    "front_man": "rights_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1f4f45"
+  },
+  "linking": {
+    "protocol": "holding-rights-link/v1",
+    "exports": [
+      {
+        "network": "holding_rights",
+        "front_man": "rights_desk",
+        "aliases": ["holding_rights", "rights_desk"],
+        "url": "holding_rights"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["get_rights_state", "lookup_holder", "check_citation"]
+  }
+}

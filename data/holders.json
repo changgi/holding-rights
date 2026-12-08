@@ -1,0 +1,117 @@
+{
+ "publisher": "소장처 권리 안내소 · Holding Rights Desk",
+ "publisherNote": "이 안내소는 한국학중앙연구원 한국고문서자료관이 공개한 소장처 정보와 이용 조건만 게시합니다. 소장처를 대신해 허락하지 않습니다.",
+ "corpus": {
+  "documents": 726,
+  "holders": 131,
+  "publishedHolders": 7,
+  "fingerprint": "sha256:5fe988d21f83fdc0c5d66c947c8a8843c45a8e0285653c587add8396d06dc3ce",
+  "source": "한국학중앙연구원 한국고문서자료관 (archive.aks.ac.kr)"
+ },
+ "rules": {
+  "text": {
+   "allowed": true,
+   "licence": "CC BY 4.0",
+   "note": "판독·번역·해제·이야기 텍스트는 출처를 밝히면 인용·재사용할 수 있습니다."
+  },
+  "image": {
+   "allowed": false,
+   "note": "고문서 이미지는 소장처의 동의가 필요합니다. 이 안내소는 그 동의를 대신할 수 없습니다."
+  },
+  "creditTemplate": "{holder} 소장 · 한국학중앙연구원 한국고문서자료관",
+  "datasetCredit": "한국학중앙연구원 한국고문서자료관 「고문서 한 장」"
+ },
+ "holders": [
+  {
+   "name": "거창 동계 정온 종가",
+   "class": "문중",
+   "region": "경남",
+   "documents": [
+    {
+     "id": "EP.09#1",
+     "title": "1403년 정전(鄭悛) 조사첩(朝謝牒)",
+     "year": "1403",
+     "type": "조사첩"
+    }
+   ]
+  },
+  {
+   "name": "안동 송파 진주하씨 하위지 후손가",
+   "class": "문중",
+   "region": "경북",
+   "documents": [
+    {
+     "id": "EP.42#1",
+     "title": "1461년 하원(河源) 소지(所志)",
+     "year": "1461",
+     "type": "소지"
+    }
+   ]
+  },
+  {
+   "name": "안동 오천 광산김씨 후조당 김부필",
+   "class": "문중",
+   "region": "경북",
+   "documents": [
+    {
+     "id": "EP.70#1",
+     "title": "1480년 김효로(金孝盧) 입안(立案)－1",
+     "year": "1480",
+     "type": "입안"
+    }
+   ]
+  },
+  {
+   "name": "부안 우반 부안김씨",
+   "class": "문중",
+   "region": "전북",
+   "documents": [
+    {
+     "id": "EP.62#1",
+     "title": "1502년 김석필(金錫弼) 문과 홍패(文科紅牌)",
+     "year": "1502",
+     "type": "홍패"
+    }
+   ]
+  },
+  {
+   "name": "경주 옥산 여주이씨 독락당",
+   "class": "문중",
+   "region": "경북",
+   "documents": [
+    {
+     "id": "EP.17#4",
+     "title": "1556년 이언적(李彦迪) 처(妻) 박씨(朴氏) 소지(所志)",
+     "year": "1556",
+     "type": "소지"
+    }
+   ]
+  },
+  {
+   "name": "안산 부곡 진주류씨 경성당",
+   "class": "문중",
+   "region": "경기",
+   "documents": [
+    {
+     "id": "EP.54#1",
+     "title": "1606년 노(奴) 세이(世伊) 소지(所志)",
+     "year": "1606",
+     "type": "소지"
+    }
+   ]
+  },
+  {
+   "name": "서귀포 사계 진주강씨",
+   "class": "문중",
+   "region": "제주",
+   "documents": [
+    {
+     "id": "EP.79#1",
+     "title": "지패(紙牌)－1",
+     "year": "1676",
+     "type": "지패"
+    }
+   ]
+  }
+ ]
+}

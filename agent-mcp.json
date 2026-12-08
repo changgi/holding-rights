@@ -1,0 +1,7 @@
+{
+  "protocol": "holding-rights-agent-mcp/v1",
+  "network": "holding_rights",
+  "front_man": "rights_desk",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

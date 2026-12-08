@@ -1,0 +1,18 @@
+{
+  "protocol": "holding-rights-link/v1",
+  "exports": [
+    {
+      "network": "holding_rights",
+      "front_man": "rights_desk",
+      "aliases": [
+        "holding_rights",
+        "rights_desk"
+      ],
+      "url": "holding_rights"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

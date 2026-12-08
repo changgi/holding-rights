@@ -1,0 +1,83 @@
+/* 소장처 권리 안내소 — same paper-and-seal language as the desk, quieter. */
+:root {
+  --paper: #f4f1ea; --paper-2: #fbfaf6; --ink: #191c1a; --ink-2: #454a46; --ink-3: #767c76;
+  --rule: #d9d5c9; --seal: #1f4f45; --seal-soft: #dce8e3; --warn: #8d3b2c;
+  --serif: "Nanum Myeongjo", "AppleMyungjo", "Noto Serif KR", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", sans-serif;
+  --ns-primary: #1f4f45; --ns-accent: #7d3325; --ns-bg: #fbfaf6; --ns-border: #d9d5c9;
+  --ns-text: #191c1a; --ns-radius: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans);
+  line-height: 1.65; -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(circle at 85% 0%, rgba(31, 79, 69, .07), transparent 42%);
+}
+a { color: var(--seal); text-underline-offset: .18em; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .92em; background: #e8e4d8; padding: 1px 5px; border-radius: 4px; }
+
+.masthead { border-bottom: 1px solid var(--rule); background: rgba(244, 241, 234, .9); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(6px); }
+.masthead-in { max-width: 1080px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 4px; background: var(--seal); color: #fff; font-family: var(--serif); font-size: 19px; }
+.brand-name { font-family: var(--serif); font-size: 19px; display: flex; align-items: baseline; gap: 8px; }
+.brand-name small { font-family: var(--sans); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-3); }
+.masthead-links { display: flex; gap: 18px; font-size: 14px; }
+.masthead-links a { color: var(--ink-2); text-decoration: none; }
+.masthead-links a:hover { color: var(--seal); }
+
+main { max-width: 1080px; margin: 0 auto; padding: 0 24px 64px; }
+.hero { padding: 52px 0 34px; max-width: 780px; }
+.kicker { margin: 0 0 12px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--seal); }
+.hero h1 { margin: 0 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4vw, 44px); line-height: 1.25; }
+.lede { margin: 0 0 26px; color: var(--ink-2); font-size: 16.5px; max-width: 42em; }
+.lede strong { color: var(--ink); }
+.stats { display: flex; flex-wrap: wrap; margin: 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.stats > div { flex: 1 1 130px; padding: 12px 16px 12px 0; border-right: 1px solid var(--rule); }
+.stats > div:last-child { border-right: 0; }
+.stats dt { font-size: 12px; color: var(--ink-3); }
+.stats dd { margin: 2px 0 0; font-family: var(--serif); font-size: 22px; }
+
+.panel { background: var(--paper-2); border: 1px solid var(--rule); border-radius: 12px; padding: 22px; margin: 22px 0; }
+.panel h2 { margin: 0 0 8px; font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.hint { margin: 0 0 16px; font-size: 13.5px; color: var(--ink-3); max-width: 60em; }
+.check-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+.field { display: grid; gap: 6px; font-size: 13px; color: var(--ink-2); }
+.field select { padding: 9px 10px; border: 1px solid var(--rule); border-radius: 8px; font: inherit; background: #fff; min-width: 260px; }
+.uses { border: 1px solid var(--rule); border-radius: 8px; padding: 8px 12px; display: flex; gap: 16px; }
+.uses legend { font-size: 12px; color: var(--ink-3); padding: 0 4px; }
+.uses label { display: flex; gap: 6px; align-items: center; font-size: 13.5px; color: var(--ink); }
+.primary { background: var(--seal); color: #fff; border: 0; border-radius: 8px; padding: 10px 18px; font: inherit; font-size: 14px; cursor: pointer; }
+.primary:hover { background: #163b33; }
+.verdict { margin-top: 18px; font-size: 14px; }
+.verdict .badge { display: inline-block; font-size: 12px; letter-spacing: .06em; padding: 3px 10px; border-radius: 999px; background: var(--seal-soft); color: var(--seal); margin-bottom: 8px; }
+.verdict .badge.warn { background: #f3e0da; color: var(--warn); }
+.verdict dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; margin: 10px 0 0; font-size: 13.5px; }
+.verdict dt { color: var(--ink-3); }
+.verdict dd { margin: 0; }
+.verdict .why { margin: 10px 0 0; padding-left: 16px; }
+.verdict .why li { font-size: 13px; color: var(--ink-2); }
+
+.holder-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.holder-list li { border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; background: #fff; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.holder-list .h-name { font-family: var(--serif); font-size: 15.5px; }
+.holder-list .h-meta { font-size: 12.5px; color: var(--ink-3); }
+.holder-list .h-credit { font-size: 12px; color: var(--seal); }
+
+.rules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+.rules-grid h3 { margin: 0 0 6px; font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.rules-grid p { margin: 0; font-size: 13.5px; color: var(--ink-2); }
+
+.assistant { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 28px; }
+.assistant h2 { font-family: var(--serif); font-size: 22px; font-weight: 500; margin: 0 0 8px; }
+.assistant > p { color: var(--ink-2); font-size: 14.5px; max-width: 44em; }
+.assistant-note { font-size: 12.5px !important; color: var(--ink-3) !important; background: #ece8dc; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; }
+#assistant-status { font-size: 13px; color: var(--ink-3); }
+.colophon { margin-top: 40px; border-top: 1px solid var(--rule); padding-top: 18px; font-size: 13px; color: var(--ink-3); }
+
+@media (max-width: 720px) {
+  main { padding: 0 16px 48px; }
+  .masthead-links { display: none; }
+  .field select { min-width: 0; width: 100%; }
+}
