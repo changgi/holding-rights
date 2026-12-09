@@ -3,10 +3,10 @@
 고문서 소장처의 **이용 조건**과 **출처 표기**를 게시하고, 다른 사이트의 에이전트가 그 조건을 **규칙으로 적용**해 답해 주는 오픈 에이전틱 웹사이트입니다.
 [Open Agentic Web MVP Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)을 따릅니다.
 
-- 사이트: https://changgi.github.io/holding-rights/
+- 사이트: https://holding-rights.vercel.app/ (Vercel) · 미러 https://changgi.github.io/holding-rights/ (GitHub Pages)
 - 네트워크 정의: [`holding_rights.network.json`](holding_rights.network.json) · 매니페스트: [`agent-manifest.json`](agent-manifest.json)
 - 이 네트워크를 부르는 곳: **판독 데스크** — https://changgi.github.io/reading-desk/
-- 게시용 다른 출처: `https://cdn.jsdelivr.net/gh/changgi/holding-rights@main/holding_rights`
+- 네트워크 URL(다른 출처): `https://holding-rights.vercel.app/holding_rights`
 
 ## 무엇을 하나
 
