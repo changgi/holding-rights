@@ -40,6 +40,9 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 64px; }
 .hero h1 { margin: 0 0 18px; font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 4vw, 44px); line-height: 1.25; }
 .lede { margin: 0 0 26px; color: var(--ink-2); font-size: 16.5px; max-width: 42em; }
 .lede strong { color: var(--ink); }
+.lede-en { margin: -8px 0 28px; padding: 12px 14px; font-size: 14.5px; line-height: 1.75; color: var(--ink-2);
+  background: #ece8dc; border-left: 2px solid var(--seal); border-radius: 0 8px 8px 0; max-width: 62em; }
+.lede-en strong { color: var(--ink); }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
 .cta, .cta-ghost {
   display: inline-flex; align-items: center; justify-content: center;
