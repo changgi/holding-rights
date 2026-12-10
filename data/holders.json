@@ -6,20 +6,25 @@
   "holders": 131,
   "publishedHolders": 7,
   "fingerprint": "sha256:5fe988d21f83fdc0c5d66c947c8a8843c45a8e0285653c587add8396d06dc3ce",
-  "source": "한국학중앙연구원 한국고문서자료관 (archive.aks.ac.kr)"
+  "source": "한국학중앙연구원 한국고문서자료관 (archive.aks.ac.kr)",
+  "sourceEn": "Korean Old Document Archive, Academy of Korean Studies (archive.aks.ac.kr)"
  },
  "rules": {
   "text": {
    "allowed": true,
    "licence": "CC BY 4.0",
-   "note": "판독·번역·해제·이야기 텍스트는 출처를 밝히면 인용·재사용할 수 있습니다."
+   "note": "판독·번역·해제·이야기 텍스트는 출처를 밝히면 인용·재사용할 수 있습니다.",
+   "noteEn": "Reading, translation, abstract and story text may be quoted and reused with credit."
   },
   "image": {
    "allowed": false,
-   "note": "고문서 이미지는 소장처의 동의가 필요합니다. 이 안내소는 그 동의를 대신할 수 없습니다."
+   "note": "고문서 이미지는 소장처의 동의가 필요합니다. 이 안내소는 그 동의를 대신할 수 없습니다.",
+   "noteEn": "Old document images need the holder's consent. This desk cannot give that consent in the holder's place."
   },
   "creditTemplate": "{holder} 소장 · 한국학중앙연구원 한국고문서자료관",
-  "datasetCredit": "한국학중앙연구원 한국고문서자료관 「고문서 한 장」"
+  "datasetCredit": "한국학중앙연구원 한국고문서자료관 「고문서 한 장」",
+  "creditTemplateEn": "Held by {holder} · Korean Old Document Archive, Academy of Korean Studies",
+  "datasetCreditEn": "Korean Old Document Archive, Academy of Korean Studies — 「One Old Document」"
  },
  "holders": [
   {
@@ -33,7 +38,20 @@
      "year": "1403",
      "type": "조사첩"
     }
-   ]
+   ],
+   "en": {
+    "name": "Donggye Jeong On head house, Geochang",
+    "class": "clan house",
+    "region": "South Gyeongsang",
+    "documents": [
+     {
+      "id": "EP.09#1",
+      "title": "1403년 정전(鄭悛) 조사첩(朝謝牒)",
+      "year": "1403",
+      "type": "certificate of appointment"
+     }
+    ]
+   }
   },
   {
    "name": "안동 송파 진주하씨 하위지 후손가",
@@ -46,7 +64,20 @@
      "year": "1461",
      "type": "소지"
     }
-   ]
+   ],
+   "en": {
+    "name": "Songsan Jinju Ha clan, descendants of Ha Wi-ji, Andong",
+    "class": "clan house",
+    "region": "North Gyeongsang",
+    "documents": [
+     {
+      "id": "EP.42#1",
+      "title": "1461년 하원(河源) 소지(所志)",
+      "year": "1461",
+      "type": "petition"
+     }
+    ]
+   }
   },
   {
    "name": "안동 오천 광산김씨 후조당 김부필",
@@ -59,7 +90,20 @@
      "year": "1480",
      "type": "입안"
     }
-   ]
+   ],
+   "en": {
+    "name": "Hujodang Kim Bu-pil, Gwangsan Kim clan of Ocheon, Andong",
+    "class": "clan house",
+    "region": "North Gyeongsang",
+    "documents": [
+     {
+      "id": "EP.70#1",
+      "title": "1480년 김효로(金孝盧) 입안(立案)－1",
+      "year": "1480",
+      "type": "land deed"
+     }
+    ]
+   }
   },
   {
    "name": "부안 우반 부안김씨",
@@ -72,7 +116,20 @@
      "year": "1502",
      "type": "홍패"
     }
-   ]
+   ],
+   "en": {
+    "name": "Uban Buan Kim clan, Buan",
+    "class": "clan house",
+    "region": "North Jeolla",
+    "documents": [
+     {
+      "id": "EP.62#1",
+      "title": "1502년 김석필(金錫弼) 문과 홍패(文科紅牌)",
+      "year": "1502",
+      "type": "examination pass"
+     }
+    ]
+   }
   },
   {
    "name": "경주 옥산 여주이씨 독락당",
@@ -85,7 +142,20 @@
      "year": "1556",
      "type": "소지"
     }
-   ]
+   ],
+   "en": {
+    "name": "Dongnakdang Yeoju Yi clan of Oksan, Gyeongju",
+    "class": "clan house",
+    "region": "North Gyeongsang",
+    "documents": [
+     {
+      "id": "EP.17#4",
+      "title": "1556년 이언적(李彦迪) 처(妻) 박씨(朴氏) 소지(所志)",
+      "year": "1556",
+      "type": "petition"
+     }
+    ]
+   }
   },
   {
    "name": "안산 부곡 진주류씨 경성당",
@@ -98,7 +168,20 @@
      "year": "1606",
      "type": "소지"
     }
-   ]
+   ],
+   "en": {
+    "name": "Gyeongseongdang Jinju Ryu clan of Bugok, Ansan",
+    "class": "clan house",
+    "region": "Gyeonggi",
+    "documents": [
+     {
+      "id": "EP.54#1",
+      "title": "1606년 노(奴) 세이(世伊) 소지(所志)",
+      "year": "1606",
+      "type": "petition"
+     }
+    ]
+   }
   },
   {
    "name": "서귀포 사계 진주강씨",
@@ -111,7 +194,21 @@
      "year": "1676",
      "type": "지패"
     }
-   ]
+   ],
+   "en": {
+    "name": "Sagye Jinju Kang clan, Seogwipo",
+    "class": "clan house",
+    "region": "Jeju",
+    "documents": [
+     {
+      "id": "EP.79#1",
+      "title": "지패(紙牌)－1",
+      "year": "1676",
+      "type": "identity tag"
+     }
+    ]
+   }
   }
- ]
+ ],
+ "publisherNoteEn": "This desk publishes only the holder information and reuse terms released by the Korean Old Document Archive, Academy of Korean Studies. It does not give permission on a holder's behalf."
 }

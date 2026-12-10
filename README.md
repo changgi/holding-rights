@@ -4,6 +4,7 @@
 [Open Agentic Web MVP Profile 0.3](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)을 따릅니다.
 
 - 사이트: https://holding-rights.vercel.app/ (Vercel) · 미러 https://changgi.github.io/holding-rights/ (GitHub Pages)
+- 영문판: https://holding-rights.vercel.app/?lang=en (같은 주소의 `?lang=en` — 문장 사전 `i18n.js`, 외부 요청 0건, 소장처 7곳의 영문 이름·분류·지역과 규칙 문구 포함)
 - 네트워크 정의: [`holding_rights.network.json`](holding_rights.network.json) · 매니페스트: [`agent-manifest.json`](agent-manifest.json)
 - 이 네트워크를 부르는 곳: **판독 데스크** — https://changgi.github.io/reading-desk/
 - 네트워크 URL(다른 출처): `https://holding-rights.vercel.app/holding_rights`
