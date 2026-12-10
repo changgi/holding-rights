@@ -34,6 +34,8 @@ holding_rights.network.json  게시용 해석본 (빌드 산출물)
 agent-manifest.json     네트워크·LLM 라우터·피어 정책·액션 목록
 runtime/                nsdeploy 브라우저 런타임 (Apache-2.0, 수정 없이 복사)
 data/holders.json       게시한 소장처 7곳과 규칙
+assets/favicon.svg      탭 아이콘 (자체 SVG, 印)
+assets/og.png           공유 카드 1200×630
 ```
 
 ## 액션 (페이지와 다리가 같은 이름·같은 답)
@@ -57,6 +59,14 @@ node SKILL_DIR/scripts/build_network.mjs holding_rights.hocon --manifest agent-m
 node SKILL_DIR/scripts/build_network.mjs holding_rights.hocon --manifest agent-manifest.json --check
 node --test "tests/*.test.mjs"
 ```
+
+## 접근성·발행
+
+- **모션**: `prefers-reduced-motion: reduce`이면 애니메이션·트랜지션을 끕니다.
+- **터치**: 390px에서 상호작용 요소 전부 `44×44px` 이상(체크박스는 44px 히트 영역 위에 22px 상자).
+- **대비**: 본문·보조 글자 모두 WCAG AA 4.5:1 이상(회색 `#5f584d`), 런타임 muted 색은 `--ns-muted`로 맞춥니다.
+- **푸터**: `<footer class="colophon">` — 데이터 출처, 문서·소스 링크, 저작권·판·최종 갱신.
+- **발행 메타**: canonical·OG(1200×630 `assets/og.png`)·twitter card·`theme-color`·파비콘.
 
 ## 데이터·라이선스
 

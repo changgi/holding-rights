@@ -6,6 +6,20 @@
 <title>소장처 권리 안내소 · Holding Rights Desk</title>
 <meta name="description" content="소장처별 인용 조건과 출처 표기를 게시하는 공개 사이트. 다른 사이트의 에이전트가 이 네트워크를 불러 소장처 권리를 확인합니다. 텍스트는 CC BY 4.0, 이미지는 소장처 동의 필요.">
 <meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="canonical" href="https://holding-rights.vercel.app/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="소장처 권리 안내소 · Holding Rights Desk">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="소장처 권리 안내소 · Holding Rights Desk">
+<meta property="og:description" content="소장처별 인용 조건과 출처 표기를 게시하는 공개 사이트. 다른 사이트의 에이전트가 이 네트워크를 불러 권리를 확인합니다.">
+<meta property="og:url" content="https://holding-rights.vercel.app/">
+<meta property="og:image" content="https://holding-rights.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="소장처 권리 안내소 — 무엇을 실어도 되는지는 소장처가 정합니다">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -37,6 +51,10 @@
     <div><dt>데이터셋 문서</dt><dd>726</dd></div>
     <div><dt>공개 범위</dt><dd>텍스트·조건</dd></div>
   </dl>
+  <p class="hero-cta">
+    <a class="cta" href="#check">조건 검사하기</a>
+    <a class="cta-ghost" href="#holders">게시한 소장처 보기</a>
+  </p>
 </section>
 
 <section id="check" class="panel">
@@ -48,8 +66,8 @@
     </label>
     <fieldset class="field uses">
       <legend>쓰임</legend>
-      <label><input id="use-text" type="checkbox" checked> 텍스트 인용</label>
-      <label><input id="use-image" type="checkbox"> 문서 이미지</label>
+      <label class="check"><input id="use-text" type="checkbox" checked><span class="box" aria-hidden="true"></span> 텍스트 인용</label>
+      <label class="check"><input id="use-image" type="checkbox"><span class="box" aria-hidden="true"></span> 문서 이미지</label>
     </fieldset>
     <button id="check-btn" class="primary" type="button">조건 확인</button>
   </div>
@@ -87,10 +105,32 @@
   </div>
 </section>
 
-<footer class="colophon">
-  <p>송창기 · Open Agentic Web Challenge 2026 출품작. <a href="https://changgi.github.io/reading-desk/">판독 데스크</a>가 이 네트워크를 부릅니다.</p>
-</footer>
 </main>
+
+<footer class="colophon" aria-labelledby="colophon-h">
+  <h2 id="colophon-h" class="sr-only">출처와 라이선스</h2>
+  <div class="colophon-grid">
+    <div>
+      <h3>데이터</h3>
+      <p>한국학중앙연구원 한국고문서자료관이 공개한 이용 조건. 텍스트는 출처를 밝히면 CC BY 4.0, 문서 이미지는 소장처의 동의가 필요합니다. 이 안내소는 허락을 대신하지 않습니다.</p>
+      <p class="muted">데이터 지문 <code id="footer-fingerprint">—</code></p>
+    </div>
+    <div>
+      <h3>이 사이트</h3>
+      <ul class="plain">
+        <li>네트워크 <code>holding_rights</code> · 사이트 액션 3 · 공개 읽기</li>
+        <li><a href="agent-manifest.json">agent-manifest.json</a> · <a href="holding_rights.network.json">holding_rights.network.json</a> · <a href="links.json">links.json</a></li>
+        <li><a href="https://github.com/changgi/holding-rights">소스 코드 (GitHub)</a> · <a href="https://changgi.github.io/reading-desk/">판독 데스크</a></li>
+        <li>모든 파일 정적 · 빌드 없음</li>
+      </ul>
+    </div>
+    <div>
+      <h3>만든 사람</h3>
+      <p>송창기 · 국가기록원 기록관리 연구·교육. 기록물 처리 판단을 코드와 근거로 남기는 도구를 만듭니다.</p>
+      <p class="muted">© 2026 송창기. Open Agentic Web Challenge 2026 출품작. 판 v1.1.0 · 최종 갱신 2026-12-10.</p>
+    </div>
+  </div>
+</footer>
 
 <script type="module" src="script.js"></script>
 <script type="module" src="site.js"></script>

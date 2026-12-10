@@ -25,7 +25,7 @@ function el(tag, attrs, children) {
 }
 
 const IDS = ["stat-holders", "holder-select", "holder-list", "check-btn", "verdict", "use-text", "use-image",
-  "rule-text", "rule-image", "rule-credit", "rule-fingerprint"];
+  "rule-text", "rule-image", "rule-credit", "rule-fingerprint", "footer-fingerprint"];
 
 export class Page {
   async init() {
@@ -85,6 +85,7 @@ export class Page {
     }
     if ($("rule-credit")) $("rule-credit").textContent = Rights.rules.creditTemplate || "";
     if ($("rule-fingerprint")) $("rule-fingerprint").textContent = Rights.corpus.fingerprint || "—";
+    if ($("footer-fingerprint")) $("footer-fingerprint").textContent = Rights.corpus.fingerprint || "—";
   }
 
   showVerdict(result) {
