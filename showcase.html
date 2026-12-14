@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>소장처 권리 안내소 — 제작 배선도 · 위키 · 검수</title>
+<meta name="description" content="소장처 권리 안내소를 어떻게 만들었는지 코드·실측값·실패 기록으로 공개합니다. 위키 3편, 배선도 6단계, 검수 4단계, AI 생성과 코드의 경계.">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://holding-rights.vercel.app/showcase.html">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="소장처 권리 안내소 — 제작 배선도">
+<meta property="og:description" content="결과물보다 배선을 보여줍니다. 위키 3편 · 배선도 6단계 · 검수 4단계 · Credits.">
+<meta property="og:url" content="https://holding-rights.vercel.app/showcase.html">
+<meta property="og:image" content="https://holding-rights.vercel.app/assets/og.png">
+<style>
+:root{--ink:#07080a;--paper:#f4f1e8;--mute:#9a9a92;--line:#26282e;--lime:#8ef0c4;--panel:#0e1014}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--paper);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Segoe UI",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+.top{position:sticky;top:0;z-index:9;background:rgba(7,8,10,.92);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:56px;flex-wrap:wrap}
+.top a{font-family:ui-monospace,monospace;font-size:12px;text-decoration:none;color:var(--mute)}
+.top a:hover{color:var(--lime)}
+.top b{font-size:14px}
+.hero{padding:72px 0 48px;border-bottom:1px solid var(--line);background:radial-gradient(800px 380px at 10% -12%,rgba(142,240,196,.09),transparent 60%)}
+.kicker{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime)}
+h1{font-size:clamp(34px,5.6vw,64px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:16px 0 18px}
+h1 em{color:var(--lime);font-style:normal}
+.lede{max-width:660px;color:#c9c7bd;font-size:17px}
+.hero-detail{max-width:660px;color:#c9c7bd;font-size:16px;margin-top:10px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;font-family:ui-monospace,monospace;font-size:11px;color:var(--mute)}
+.meta span{border:1px solid var(--line);padding:5px 10px}
+h2{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--lime);margin:64px 0 6px}
+.sub{color:var(--mute);font-size:14px;margin-bottom:6px;max-width:70ch}
+.stage-detail{color:var(--mute);font-size:14px;margin-bottom:22px;max-width:72ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.card{border:1px solid var(--line);background:var(--panel);padding:20px}
+.card .ratio{font-family:ui-monospace,monospace;font-size:10px;color:var(--lime);letter-spacing:.08em}
+.card h3{font-size:20px;margin:8px 0 4px}
+.card p{font-size:13px;color:var(--mute);min-height:40px}
+.dual{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.dual a{font-family:ui-monospace,monospace;font-size:11px;text-decoration:none;border:1px solid var(--line);padding:8px 11px;min-height:36px;display:inline-flex;align-items:center}
+.dual a.pri{background:var(--lime);color:#0a0b0d;border-color:var(--lime);font-weight:700}
+.steps{display:grid;gap:12px}
+.step{border:1px solid var(--line);background:var(--panel);overflow:hidden}
+.step header{display:flex;gap:12px;align-items:baseline;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.step .no{font-family:ui-monospace,monospace;font-size:11px;color:var(--lime)}
+.step h3{font-size:16px}
+.step .frame{margin-left:auto;font-family:ui-monospace,monospace;font-size:11px;color:var(--lime);border:1px solid var(--line);padding:3px 8px}
+.step .body{display:grid;grid-template-columns:1.1fr .9fr}
+@media(max-width:820px){.step .body{grid-template-columns:1fr}}
+pre{background:#050608;border-right:1px solid var(--line);padding:16px 18px;overflow-x:auto;font-size:12px;line-height:1.65;color:#d7e6c2}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.ba{padding:14px 18px;font-size:12.5px;color:var(--mute)}
+.ba .tag{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.08em;color:var(--lime);display:block;margin-bottom:6px}
+.ba .pair{display:grid;gap:8px}
+.ba .pair div{border-left:2px solid var(--line);padding-left:10px}
+.ba .pair div.now{border-color:var(--lime)}
+.ba b{color:var(--paper);font-weight:600}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.review{border:1px solid var(--line);padding:18px;background:var(--panel)}
+.review .n{font-family:ui-monospace,monospace;font-size:10px;color:var(--lime);letter-spacing:.1em}
+.review h3{font-size:15px;margin:6px 0 8px}
+.review p{font-size:13px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:ui-monospace,monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);width:150px}
+.credits{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.credit{border:1px solid var(--line);padding:16px;background:var(--panel)}
+.credit .n{font-family:ui-monospace,monospace;font-size:24px;font-weight:700;color:var(--lime)}
+.credit .l{font-size:12px;color:var(--mute);margin-top:2px}
+.note{border-left:2px solid var(--lime);padding:10px 14px;background:rgba(142,240,196,.05);font-size:13px;color:#d8d6cc;margin-top:16px}
+footer{border-top:1px solid var(--line);margin-top:72px;padding:26px 0 60px;color:var(--mute);font-size:12px;font-family:ui-monospace,monospace}
+footer a{color:var(--lime);text-decoration:none}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <b>소장처 권리 안내소 <span style="color:var(--mute);font-weight:400">· 제작 배선도</span></b>
+  <div style="display:flex;gap:14px;flex-wrap:wrap">
+    <a href="./">본편 ↗</a><a href="#wiring">배선도</a><a href="#review">검수</a><a href="#wiki">위키</a><a href="#credits">Credits</a><a href="./#trust">신뢰 라벨</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <p class="kicker">Production showcase · Open Agentic Web Challenge 2026</p>
+  <h1>허락이 아니라 <em>조건</em>을<br>코드로 둡니다</h1>
+  <p class="lede">이 안내소는 소장처를 대신해 허락하지 않습니다.</p>
+  <p class="hero-detail">게시된 조건에 규칙을 적용해 판정하고, 그 판정과 이유를 다른 출처의 에이전트에게도 같은 이름·같은 답으로 돌려줍니다.
+    이 페이지는 그 결정 경로를 코드·실측값·실패 기록으로 폅니다.</p>
+  <div class="meta"><span>배선도 6단계</span><span>위키 3편</span><span>검수 4단계</span><span>회귀 테스트 7건</span><span>게시 소장처 7곳</span><span>외부 CDN 0</span></div>
+</div></header>
+
+<main><div class="wrap">
+
+  <h2 id="works">작품 · 이중 진입</h2>
+  <p class="sub">감상할 사람은 「작품 상세」로, 뜯어볼 사람은 「배선도」로.</p>
+  <div class="cards">
+    <section class="card" data-astra-card>
+      <span class="ratio">안내소 · 소장처 7곳</span>
+      <h3>소장처 권리 안내소</h3>
+      <p>이용 조건을 게시하고 조건 검사를 코드로 판정하는 본편.</p>
+      <div class="dual"><a class="pri" href="./">작품 상세 ↗</a><a href="#wiring">배선도 ↗</a></div>
+    </section>
+    <section class="card" data-astra-card>
+      <span class="ratio">피어 · 다른 출처</span>
+      <h3>판독 데스크</h3>
+      <p>이 네트워크를 불러 카드에 인쇄할 출처 표기와 이미지 조건을 확인하는 짝 사이트.</p>
+      <div class="dual"><a class="pri" href="https://changgi.github.io/reading-desk/">작품 상세 ↗</a><a href="#wiring">배선도 ↗</a></div>
+    </section>
+    <section class="card" data-astra-card>
+      <span class="ratio">공유 읽기 3종 · callerOrigins *</span>
+      <h3>다리(bridge) 액션</h3>
+      <p>페이지 없이도 부를 수 있는 읽기 3종 — 공개 페이지에 이미 있는 사실만 돌려준다.</p>
+      <div class="dual"><a class="pri" href="bridge/bridge-actions.js">작품 상세 ↗</a><a href="#wiring">배선도 ↗</a></div>
+    </section>
+  </div>
+
+  <h2 id="wiring">제작 배선도</h2>
+  <p class="sub">입력 → 규칙 → 판정 → 액션 → 네트워크 → 표기, 6단계.</p>
+  <p class="stage-detail">단계마다 이 사이트에서 실제로 도는 코드와 실측값을 붙였습니다. 영상의 타임라인 프레임 자리에 이 사이트는 «실행 지점(S01~S06)»을 씁니다.</p>
+  <div class="steps">
+
+    <section class="step" data-astra-step data-frame="S01">
+      <header><span class="no">01</span><h3>입력 — 게시한 7곳만, 나머지는 «미확인»</h3><span class="frame">S01 · 7곳 · 124곳 미확인</span></header>
+      <div class="body">
+        <pre><code>const { holders, corpus } = await fetch("data/holders.json").then(r =&gt; r.json());
+// corpus.publishedHolders = 7 · corpus.holders = 131
+// 나머지 124곳은 «조건 없음»이 아니라 «확인 전» — 화면에 그대로 적는다</code></pre>
+        <div class="ba"><span class="tag">수정 전 → 최종</span>
+          <div class="pair">
+            <div><b>수정 전</b> «131곳 소장처»를 표제로 걸어 전부 게시한 것처럼 읽혔다</div>
+            <div class="now"><b>최종</b> 게시 7곳 · 미확인 124곳을 같은 줄에 표기 · 측정불가 항목으로 라벨에 남김</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-astra-step data-frame="S02">
+      <header><span class="no">02</span><h3>규칙 — 텍스트와 이미지를 갈라 둔다</h3><span class="frame">S02 · 규칙 2종</span></header>
+      <div class="body">
+        <pre><code>const rules = {
+  text:  { allowed: true,  licence: "CC BY 4.0" },        // 출처를 밝히면 인용 가능
+  image: { allowed: false, note: "소장처의 동의가 필요합니다" }, // 이 안내소는 동의를 대신하지 않는다
+};</code></pre>
+        <div class="ba"><span class="tag">수정 전 → 최종</span>
+          <div class="pair">
+            <div><b>수정 전</b> 라이선스 한 줄로 텍스트·이미지를 함께 설명해, 이미지도 자유 이용으로 읽혔다</div>
+            <div class="now"><b>최종</b> 두 규칙을 코드로 분리 · 이미지 판정은 항상 <code>consent-needed</code> · 회귀 테스트 1건이 두 경우를 모두 확인</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-astra-step data-frame="S03">
+      <header><span class="no">03</span><h3>판정 — 코드가 정하고 모델은 설명만</h3><span class="frame">S03 · 요청 0</span></header>
+      <div class="body">
+        <pre><code>function checkCitation({ holder, use }) {
+  const image = use.includes("image");
+  return { verdict: image ? "consent-needed" : "text-only",
+           credit: creditTemplate.replace("{holder}", holder.name),
+           reason: image ? rules.image.note : rules.text.note };
+}</code></pre>
+        <div class="ba"><span class="tag">수정 전 → 최종</span>
+          <div class="pair">
+            <div><b>수정 전</b> 판정을 모델이 문장으로 만들어, 같은 질문에 답이 달라졌다</div>
+            <div class="now"><b>최종</b> 같은 입력이면 같은 판정(코드) · 조건 검사는 브라우저 안에서만, 서버 요청 <strong>0바이트</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-astra-step data-frame="S04">
+      <header><span class="no">04</span><h3>액션 — 페이지와 다리가 같은 이름·같은 답</h3><span class="frame">S04 · 액션 3종</span></header>
+      <div class="body">
+        <pre><code>// site-actions.js 와 bridge/bridge-actions.js 가 rights.js 의 같은 함수를 부른다
+register("get_rights_state", () =&gt; engine.state());
+register("lookup_holder",     ({ name }) =&gt; engine.lookup(name));   // 없으면 가까운 이름과 함께 거부
+register("check_citation",    (args) =&gt; engine.checkCitation(args));</code></pre>
+        <div class="ba"><span class="tag">수정 전 → 최종</span>
+          <div class="pair">
+            <div><b>수정 전</b> 다리가 페이지와 다른 문구로 답해, 부르는 쪽마다 결과가 달랐다</div>
+            <div class="now"><b>최종</b> 엔진 하나를 공유 · 액션 3종이 같은 판정 · 없는 소장처는 추측하지 않고 가까운 이름과 함께 거부</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-astra-step data-frame="S05">
+      <header><span class="no">05</span><h3>네트워크 — 부를 수 있는 주소로 공개</h3><span class="frame">S05 · 404 → 200</span></header>
+      <div class="body">
+        <pre><code>// vercel.json — 매니페스트의 url(확장자 없음)이 실제 파일로 이어지게
+{ "rewrites": [ { "source": "/holding_rights", "destination": "/holding_rights.network.json" } ] }
+// 같은 내용의 확장자 없는 사본 holding_rights 도 함께 배포한다</code></pre>
+        <div class="ba"><span class="tag">수정 전 → 최종</span>
+          <div class="pair">
+            <div><b>수정 전</b> <code>/holding_rights</code> 가 404 — 다른 출처가 네트워크를 실행하는 첫 요청이 실패</div>
+            <div class="now"><b>최종</b> <strong>200</strong> (curl) · 본문은 <code>holding_rights.network.json</code> 과 동일 · 내부 링크 10개 전부 200</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" data-astra-step data-frame="S06">
+      <header><span class="no">06</span><h3>표기 — 영문판도 외부 요청 0</h3><span class="frame">S06 · 문장 사전 1개</span></header>
+      <div class="body">
+        <pre><code>&lt;script src="./i18n.js" data-base="ko" data-slot=".masthead-in"&gt;&lt;/script&gt;
+// ?lang=en 이면 문장 사전에서 바꿔 끼운다 — 번역 API 호출 없음(외부 요청 0)</code></pre>
+        <div class="ba"><span class="tag">수정 전 → 최종</span>
+          <div class="pair">
+            <div><b>수정 전</b> 영문 요약이 히어로 한 문단뿐이라 소장처 이름·규칙은 한국어로만 남았다</div>
+            <div class="now"><b>최종</b> 소장처 7곳의 영문 이름·분류·지역과 규칙 문구까지 사전에 포함 · <code>?lang=en</code> 200</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <p class="note">링크 점검 원본: <a href="tools/link_check.py">tools/link_check.py</a> · 내부 링크 10개 200 (2026-12-15 실행).</p>
+
+  <h2 id="review">4단계 REVIEW</h2>
+  <p class="sub">기획 → 화면·규칙 병렬 → 발행 마감 → 독립 검수.</p>
+  <p class="stage-detail">영상 쇼케이스의 «2초 아웃트로» 자리는 이 사이트에서 콜로폰(출처·지문·판)이 맡습니다.</p>
+  <div class="reviews">
+    <section class="review" data-astra-review>
+      <span class="n">01 / RESEARCH</span>
+      <h3>기획과 레퍼런스</h3>
+      <p>Open Agentic Web MVP Profile 0.3 과 판독 데스크의 네트워크 정의를 먼저 읽고, «허락을 대신하지 않는다»를 첫 규칙으로 잡았습니다. 소장처 7곳의 공개 문구를 원문으로 대조했습니다.</p>
+    </section>
+    <section class="review" data-astra-review>
+      <span class="n">02 / PARALLEL</span>
+      <h3>화면과 규칙을 병렬로</h3>
+      <p>조건 검사 화면과 규칙 엔진을 동시에 만들었습니다. 화면 문구가 «이미지도 됩니다»로 흐르면 엔진 판정과 대조해 화면을 고쳤습니다.</p>
+    </section>
+    <section class="review" data-astra-review>
+      <span class="n">03 / ASSEMBLY</span>
+      <h3>발행 마감 · 자산 비율</h3>
+      <p>영상의 2초 아웃트로 대신 콜로폰으로 끝을 닫고, 공유 카드 <strong>1200×630</strong>(16:9 계열 1.91:1) · 파비콘 <strong>64×64</strong>(1:1) · 스토리용 카드는 9:16 판독 데스크 카드로 안내합니다. 화면은 390px 세로에서 44×44px 터치.</p>
+    </section>
+    <section class="review" data-astra-review>
+      <span class="n">04 / REVIEW</span>
+      <h3>독립 검수표</h3>
+      <p>프레임(화면) · 음량(영상 자산 0이라 해당 없음) · 반복(같은 소장처 두 번 조회)을 게이트로 대조했습니다. 카피 게이트 PASS · 저장소 지킴이 0건 · 철회 기록 PASS · 내부 링크 10개 200.</p>
+    </section>
+  </div>
+
+  <h2 id="wiki">제작 위키 · 3편</h2>
+  <p class="sub">실패를 지우지 않습니다. 전체는 <a href="docs/wiki/">docs/wiki/ ↗</a>.</p>
+  <div class="steps">
+    <section class="step" data-astra-wiki>
+      <header><span class="no">W-01</span><h3>부르는 주소가 404 였다</h3></header>
+      <div class="body" style="grid-template-columns:1fr">
+        <table><tbody>
+          <tr><th>증상·오차</th><td>매니페스트 <code>url</code> 이 부르는 <code>/holding_rights</code> 가 404 — 다른 출처의 첫 요청이 실패</td></tr>
+          <tr><th>원인</th><td>배포 파일은 <code>*.network.json</code>, 주소는 확장자 없음</td></tr>
+          <tr><th>수정</th><td>확장자 없는 사본 + <code>vercel.json</code> rewrite·CORS 헤더</td></tr>
+          <tr><th>측정</th><td>404 → <strong>200</strong> · 응답 0.05초 · 본문 동일 확인</td></tr>
+          <tr><th>남은 한계</th><td>Pages 미러는 rewrite 없이 사본에만 의존</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+    <section class="step" data-astra-wiki>
+      <header><span class="no">W-02</span><h3>«CC BY 4.0 이면 이미지도»로 읽힌 규칙</h3></header>
+      <div class="body" style="grid-template-columns:1fr">
+        <table><tbody>
+          <tr><th>증상·오차</th><td>라이선스 한 줄이 이미지까지 허용하는 것처럼 읽히는 문제 — 이 화면만 읽고 사진을 실으면 권리 침해</td></tr>
+          <tr><th>원인</th><td>텍스트·이미지 규칙을 한 문장으로 설명</td></tr>
+          <tr><th>수정</th><td>규칙 카드 3칸 분리 · 판정 코드 고정(<code>text-only</code>·<code>consent-needed</code>)</td></tr>
+          <tr><th>측정</th><td>판정 2경로 회귀 테스트 1건 · 현재 7건 통과</td></tr>
+          <tr><th>남은 한계</th><td>소장처별 예외 조건은 아직 규칙에 없음</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+    <section class="step" data-astra-wiki>
+      <header><span class="no">W-03</span><h3>같은 404 를 두 저장소에서 반복</h3></header>
+      <div class="body" style="grid-template-columns:1fr">
+        <table><tbody>
+          <tr><th>증상·오차</th><td>짝 사이트에서 같은 404 를 또 발견 — 같은 문제를 두 번 만들었다</td></tr>
+          <tr><th>원인</th><td>빌드 산출물 이름과 매니페스트 url 규칙이 두 곳에서 똑같이 어긋남 · 배포 뒤 주소를 눌러 보는 검사 없음</td></tr>
+          <tr><th>수정</th><td>점검 스크립트(<code>tools/link_check.py</code>)를 저장소에 넣음</td></tr>
+          <tr><th>측정</th><td>내부 링크 <strong>10건 전부 200</strong> · <code>/</code>·<code>?lang=en</code> 200</td></tr>
+          <tr><th>남은 한계</th><td>동의 뒤 실행되는 피어 호출은 브라우저에서만 확인</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+  </div>
+
+  <h2 id="credits">Credits · 제작 범위</h2>
+  <p class="sub">AI 와 코드의 경계를 갈라 적습니다.</p>
+  <section data-astra-credits>
+    <div class="credits">
+      <div class="credit"><div class="n">7</div><div class="l">게시 소장처 (데이터)</div></div>
+      <div class="credit"><div class="n">131</div><div class="l">데이터셋 소장처 (데이터)</div></div>
+      <div class="credit"><div class="n">3</div><div class="l">공유 읽기 액션 (코드)</div></div>
+      <div class="credit"><div class="n">7</div><div class="l">회귀 테스트 (실측)</div></div>
+      <div class="credit"><div class="n">2</div><div class="l">언어 (KO/EN · 외부 요청 0)</div></div>
+      <div class="credit"><div class="n">0</div><div class="l">AI 생성 이미지 · 외부 CDN</div></div>
+    </div>
+    <p class="note">AI 생성 범위 — 이 안내소에는 <strong>AI 로 만든 이미지·영상이 없습니다</strong>. 공유 카드와 아이콘은 직접 그린 SVG·코드입니다.
+      AI 는 <strong>코드 작성과 문장 다듬기</strong>에 쓰였고, 판정은 규칙 엔진(코드)이 합니다. 소장처 조건 문구는 원문을 그대로 옮겼습니다.</p>
+  </section>
+
+</div></main>
+<footer><div class="wrap">
+  소장처 권리 안내소 · <a href="./">본편</a> · <a href="./#trust">신뢰 라벨</a> · <a href="docs/wiki/">제작 위키</a> · <a href="https://github.com/changgi/holding-rights">소스</a> · ASTRA 6.3 5원칙 · 외부 자산 0
+</div></footer>
+</body>
+</html>
