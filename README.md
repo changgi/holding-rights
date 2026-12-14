@@ -20,6 +20,44 @@
 
 판정은 **코드**가 합니다(공개된 조건에 규칙 적용). 모델은 그 판정과 이유를 설명만 합니다. AI 키 없이도 ‘인용 조건 검사’가 동작합니다.
 
+## 신뢰 라벨 (AI-TFL)
+
+이 안내소가 «무엇을 게시했고 무엇을 아직 모르는지»를 영양성분표처럼 찍어 둡니다. 라벨은 손으로 쓰지 않고
+`docs/claims.json` 에서 계산합니다.
+
+> 종합 등급 **B** (최저 C) · claim 5 × TCM 6
+> L1 0 · L2 5 · L3 0 · 실측 3 · 측정불가 2
+> 전송 **remote** · 승인 게이트 읽기 자유 / 다른 사이트가 이 네트워크를 부를 때는 방문자 동의 카드 먼저 / 이 안내소는 허락을 대신하지 않음 · 강등 네트워크 미연결 → 게시한 규칙과 소장처 목록으로 화면에서 직접 검사 → 모델 미설정 → 키 없이 조건 검사만 동작
+
+| claim | 값 | 등급 | 근거 |
+|---|---|---|---|
+| 소장처 7곳의 이용 조건만 게시하고, 나머지 124곳은 게시하지 않았다고 밝힌다 (L2/measured) | 7 곳 | B | https://github.com/changgi/holding-rights/blob/main/data/holders.json |
+| 텍스트는 CC BY 4.0(출처 표기), 이미지는 소장처 동의 필요 — 두 규칙을 코드로 분리 (L2/code) | — | C | https://github.com/changgi/holding-rights/blob/main/rights.js |
+| 사이트 액션 3종을 페이지와 다리(bridge)가 같은 이름·같은 답으로 제공 (L2/code) | 3 액션 | B | https://github.com/changgi/holding-rights/blob/main/site-actions.js |
+| 회귀 테스트 7건 통과 · 실패 0건 (L2/measured) | 7 테스트 | B | https://github.com/changgi/holding-rights/blob/main/tests/rights.test.mjs |
+| 이 안내소는 소장처를 대신해 허락하지 않는다 — 조건만 말하고, 허락은 소장처에 묻는다 (L2/code) | — | C | https://github.com/changgi/holding-rights/blob/main/data/holders.json |
+
+
+### 측정불가 (감점 없음)
+> 게시하지 않은 124곳의 조건 — 원문 확인 전 — 게시하지 않았다
+> 다른 사이트가 이 네트워크를 부른 성공률(%) — 부르는 쪽 표본이 아직 1곳(판독 데스크)뿐
+
+```
+python3 tools/claims_measure.py                 # 게시 범위·액션·테스트를 다시 센다
+python3 ../ai-dev-toolkit/skills/fact-label/scripts/fact_label.py \
+  --claims docs/claims.json --out docs --check  # 위반 있으면 실패
+```
+
+### 철회·보류 기록 — 재검토 3건 (보류 1 · 수정 2 · 철회 0)
+
+| 항목 | 이전 | 현재 | 확인일 |
+|---|---|---|---|
+| 네트워크 공개 주소 404 (`/holding_rights`) | 확실 | 수정 | 2026-12-15 |
+| «CC BY 4.0 이면 이미지도» 오해 | 확실 | 수정 | 2026-12-15 |
+| 131곳 중 7곳만 게시 | 게시(7곳) | 보류 | 2026-12-15 |
+
+원문: [`docs/retracted.json`](docs/retracted.json) · [`docs/retracted.md`](docs/retracted.md)
+
 ## 파일
 
 ```
@@ -32,6 +70,7 @@ bridge/bridge-actions.js 다른 사이트에 공유하는 읽기 3종 (callerOri
 site.js                 런타임 부팅
 holding_rights.hocon    네트워크 원본 (에이전트 1)
 holding_rights.network.json  게시용 해석본 (빌드 산출물)
+holding_rights          같은 내용의 확장자 없는 사본 — 매니페스트 url 이 부르는 주소 (vercel.json rewrite 와 함께 404 방지)
 agent-manifest.json     네트워크·LLM 라우터·피어 정책·액션 목록
 runtime/                nsdeploy 브라우저 런타임 (Apache-2.0, 수정 없이 복사)
 data/holders.json       게시한 소장처 7곳과 규칙

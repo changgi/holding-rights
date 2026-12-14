@@ -1,0 +1,39 @@
+{
+  "target": "holding-rights · 소장처 권리 안내소 (Open Agentic Web Challenge 2026 출품작)",
+  "policy": "이 안내소가 확정하지 않은 것과, 다시 읽어 고친 것을 공개한다. 게시하지 않은 소장처를 «조건이 없다»로 읽히게 두지 않는다.",
+  "retracted": [
+    {
+      "id": "R-01",
+      "item": "다른 사이트가 부르는 네트워크 주소 `https://holding-rights.vercel.app/holding_rights`",
+      "previous": "확실(README·.well-known 에 공개 주소로 기재)",
+      "current": "수정",
+      "class": "오탐",
+      "reason": "실제로는 404 였다. 확장자 없는 사본을 배포하고 vercel.json rewrite 를 더해 같은 주소가 네트워크 정의를 돌려주게 고쳤다 — 부를 수 없는 주소를 공개 주소로 적어 둔 것이 잘못이었다.",
+      "evidence": "vercel.json · holding_rights (확장자 없는 사본) · docs/wiki/W-01-network-url-404.md",
+      "observed_at": "2026-12-15",
+      "reviewer": "AI 점검(HTTP 404 실측) — 창기님 확인 대기"
+    },
+    {
+      "id": "R-02",
+      "item": "«CC BY 4.0 이면 문서 이미지도 실을 수 있다»로 읽히던 표기",
+      "previous": "확실",
+      "current": "수정",
+      "class": "오탐",
+      "reason": "CC BY 4.0 은 판독·번역·해제 텍스트에만 적용된다. 이미지는 소장처 동의가 필요하고 이 안내소는 그 동의를 대신하지 않는다 — 화면에서 두 규칙을 분리하고 판정을 코드로 고정했다.",
+      "evidence": "data/holders.json rules.image · index.html #rules",
+      "observed_at": "2026-12-15",
+      "reviewer": "한국학중앙연구원 한국고문서자료관 게시 이용 조건 원문"
+    },
+    {
+      "id": "R-03",
+      "item": "데이터셋 131곳 가운데 7곳만 게시한 상태",
+      "previous": "게시(7곳)",
+      "current": "보류",
+      "class": "근거부족",
+      "reason": "나머지 124곳의 이용 조건은 원문을 확인하지 않아 게시하지 않았다. «조건이 없다»가 아니라 «아직 확인하지 않았다»이므로 화면과 라벨에 그대로 적는다.",
+      "evidence": "data/holders.json corpus.publishedHolders · index.html #holders 힌트",
+      "observed_at": "2026-12-15",
+      "reviewer": "송창기(출품자) — 페이지 게시 문구로 공개"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "note": "허용은 값 단위로만 한다. 여기 있는 값은 모두 런타임 벤더 번들(runtime/generated/agent-runner.bundle.js, nsdeploy · Apache-2.0, 수정 없이 복사) 안의 오탐이다 — 우리 코드의 비밀값이 아니다.",
+  "allow": [
+    {
+      "path": "runtime/generated/agent-runner.bundle.js",
+      "rule": "assigned_secret",
+      "hash": "1bd0074c9fd8",
+      "why": "OpenAI 도구 호출 오류 문구(\"All OpenAI tool calls must have an id field\") — 키가 아니다"
+    },
+    {
+      "path": "runtime/generated/agent-runner.bundle.js",
+      "rule": "assigned_secret",
+      "hash": "6ce439cbbd21",
+      "why": "같은 문구의 소문자 사본 — 키가 아니다"
+    },
+    {
+      "path": "runtime/generated/agent-runner.bundle.js",
+      "rule": "long_numeric_id",
+      "hash": "b34a1c30a715",
+      "why": "축소된 벤더 코드의 숫자 상수 — 식별자가 아니다"
+    },
+    {
+      "path": "runtime/generated/agent-runner.bundle.js",
+      "rule": "long_numeric_id",
+      "hash": "2cdb26265b4d",
+      "why": "축소된 벤더 코드의 숫자 상수 — 식별자가 아니다"
+    },
+    {
+      "path": "runtime/generated/agent-runner.bundle.js",
+      "rule": "pii_email",
+      "hash": "01d1df5557c5",
+      "why": "crypto-js 저작자 표기 이메일(공개 라이선스 헤더) — 개인정보가 아니다"
+    }
+  ]
+}

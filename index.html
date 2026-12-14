@@ -45,6 +45,9 @@
   <p class="kicker">다른 사이트가 물어보는 곳</p>
   <h1>무엇을 실어도 되는지는<br>소장처가 정합니다.</h1>
   <p class="lede">
+    무엇을 실어도 되는지는 소장처가 정합니다.
+  </p>
+  <p class="hero-detail">
     이 안내소는 한국학중앙연구원 한국고문서자료관이 공개한 <strong>이용 조건</strong>만 게시합니다.
     텍스트는 출처를 밝히면 <strong>CC BY 4.0</strong>으로 인용할 수 있고, 문서 이미지는 <strong>소장처의 동의</strong>가 필요합니다.
     판독 데스크 같은 다른 사이트의 에이전트는 방문자가 허락한 뒤 이 네트워크를 불러, 카드에 인쇄할 출처 표기와 이미지 조건을 확인합니다.
@@ -64,6 +67,166 @@
   <p class="hero-cta">
     <a class="cta" href="#check">조건 검사하기</a>
     <a class="cta-ghost" href="#holders">게시한 소장처 보기</a>
+    <a class="cta-ghost" href="#trust">신뢰 라벨</a>
+  </p>
+</section>
+
+<section id="trust" class="trust" aria-labelledby="trust-h">
+  <h2 id="trust-h">이 안내소를 얼마나 믿어도 되는지</h2>
+  <p class="trust-lede">
+    좋다고 쓰는 대신 <strong>무엇을 게시했고 무엇은 아직 확인하지 않았는지</strong>를 영양성분표처럼 찍어 둡니다.
+    근거 없는 주장은 등급이 낮아지고, 확인하지 못한 항목은 0점이 아니라 <strong>측정불가</strong>로 따로 남습니다.
+  </p>
+<section class="tfl" aria-label="AI 신뢰성 사실 라벨 — holding-rights">
+<style>
+.tfl{--tfl-ink:#1b1813;--tfl-paper:#f4f1e6;--tfl-line:#1b1813;--tfl-l1:#7a736a;--tfl-l2:#2f5d96;--tfl-l3:#2c7a4f;--tfl-bad:#b23a26;
+ max-width:760px;background:var(--tfl-paper);color:var(--tfl-ink);border:2.5px solid var(--tfl-line);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;line-height:1.5;box-shadow:7px 7px 0 rgba(27,24,19,.35)}
+.tfl *{box-sizing:border-box;margin:0;padding:0}
+.tfl .hd{background:var(--tfl-ink);color:var(--tfl-paper);padding:12px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tfl .hd b{font-size:21px;letter-spacing:.01em}
+.tfl .hd .v{font-family:ui-monospace,monospace;font-size:10px;opacity:.8}
+.tfl .fop{display:flex;gap:14px;border-bottom:6px solid var(--tfl-line);padding:14px 18px;background:#ece6d6;flex-wrap:wrap}
+.tfl .grade{width:86px;flex-shrink:0;border:2.5px solid var(--tfl-line);display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--tfl-paper)}
+.tfl .grade .g{font-size:46px;font-weight:900;line-height:.9}
+.tfl .grade .l{font-family:ui-monospace,monospace;font-size:8px;text-transform:uppercase;letter-spacing:.06em;color:#4a443a;margin-top:3px}
+.tfl .grade.gA{background:#dff0e4}.tfl .grade.gB{background:#e1ecf5}.tfl .grade.gC{background:#f5ecd6}.tfl .grade.gD{background:#e9e2d0}.tfl .grade.gE{background:#f3ddd7}
+.tfl .sigs{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:6px;min-width:220px}
+.tfl .sig{border:1px solid var(--tfl-line);background:var(--tfl-paper);padding:5px 9px}
+.tfl .sig .t{font-size:12px;font-weight:600;display:flex;justify-content:space-between;gap:6px}
+.tfl .sig .n{font-family:ui-monospace,monospace;font-size:11px;font-weight:700}
+.tfl .meta{padding:10px 18px;border-bottom:1px solid var(--tfl-line);font-size:12.5px}
+.tfl .meta .row{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+.tfl .meta .row span:first-child{font-family:ui-monospace,monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:#4a443a}
+.tfl .grp h3{font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;background:#e9e2d0;padding:6px 18px;border-bottom:1px solid var(--tfl-line);display:flex;justify-content:space-between}
+.tfl .cl{padding:9px 18px;border-bottom:1px dotted #c7bda8}
+.tfl .cl .hd2{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tfl .cl .nm{font-size:14.5px;font-weight:600;flex:1}
+.tfl .cl .val{font-family:ui-monospace,monospace;font-size:13px;font-weight:700;white-space:nowrap}
+.tfl .bdg{font-family:ui-monospace,monospace;font-size:9.5px;font-weight:700;color:#fff;padding:2px 6px;white-space:nowrap}
+.tfl .bdg.L1{background:var(--tfl-l1)}.tfl .bdg.L2{background:var(--tfl-l2)}.tfl .bdg.L3{background:var(--tfl-l3)}
+.tfl .ogr{font-family:ui-monospace,monospace;font-size:9px;border:1px solid var(--tfl-line);padding:1px 5px;white-space:nowrap}
+.tfl .st{font-size:12px;color:#4a443a;margin-top:3px}
+.tfl .ev{font-family:ui-monospace,monospace;font-size:10.5px;margin-top:3px;display:flex;flex-wrap:wrap;gap:8px;color:#2f5d96}
+.tfl .ev a{color:var(--tfl-l2)}
+.tfl .grd{font-family:ui-monospace,monospace;font-size:10px;color:#4a443a;margin-top:2px}
+.tfl .na{padding:10px 18px;font-size:12px;color:#4a443a;font-family:ui-monospace,monospace;border-top:1px solid var(--tfl-line)}
+.tfl .lg{padding:10px 18px;border-top:6px solid var(--tfl-line);font-size:11px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tfl .lg .b{display:inline-flex;align-items:center;gap:5px;font-family:ui-monospace,monospace}
+.tfl .sw{width:12px;height:12px;border:1px solid var(--tfl-line);display:inline-block}
+.tfl .sw.L1{background:var(--tfl-l1)}.tfl .sw.L2{background:var(--tfl-l2)}.tfl .sw.L3{background:var(--tfl-l3)}
+.tfl .bad{border-left:3px solid var(--tfl-bad);background:#f9e7e3;padding:8px 12px;font-size:12px;margin:10px 18px}
+@media print{.tfl{box-shadow:none}}
+@media(max-width:560px){.tfl .sigs{grid-template-columns:1fr}}
+</style>
+<div class="hd"><b>AI 신뢰성 사실 라벨</b><span class="v">AI-TFL · fact_label 1.0.0</span></div>
+<div class="fop">
+<div class="grade gB"><span class="g">B</span><span class="l">종합 등급</span></div>
+<div class="sigs">
+<div class="sig" data-key="L2+L3"><span class="t">검증 등급</span><span class="n">5 / 5</span></div>
+<div class="sig" data-key="measured"><span class="t">실측 항목</span><span class="n">3 / 5</span></div>
+<div class="sig" data-key="transmission"><span class="t">전송</span><span class="n">전송 있음</span></div>
+<div class="sig" data-key="unmeasured"><span class="t">측정불가</span><span class="n">2</span></div>
+</div></div>
+<div class="meta">
+<div class="row"><span>제품</span><span>holding-rights v1.2.0</span></div>
+<div class="row"><span>대상</span><span>소장처 자료를 카드·논문·수업에 쓰는 사람, 그 사이트의 에이전트</span></div>
+<div class="row"><span>최저 등급</span><span>C (가장 약한 claim)</span></div>
+<div class="row"><span>claim × TCM</span><span>5 × 6</span></div>
+<div class="row"><span>승인 게이트</span><span>읽기 자유 / 다른 사이트가 이 네트워크를 부를 때는 방문자 동의 카드 먼저 / 이 안내소는 허락을 대신하지 않음</span></div>
+<div class="row"><span>강등 경로</span><span>네트워크 미연결 → 게시한 규칙과 소장처 목록으로 화면에서 직접 검사 → 모델 미설정 → 키 없이 조건 검사만 동작</span></div>
+</div>
+<div class="grp"><h3><span>게시 범위</span><span>1</span></h3>
+<div class="cl" data-claim="C01">
+<div class="hd2">
+<span class="nm">소장처 7곳의 이용 조건만 게시하고, 나머지 124곳은 게시하지 않았다고 밝힌다</span>
+<span class="val">7 곳</span>
+<span class="bdg L2">L2</span>
+<span class="ogr">measured</span>
+</div>
+<div class="ev"><a href="https://github.com/changgi/holding-rights/blob/main/data/holders.json">https://github.com/changgi/holding-rights/blob/main/data/holders.json</a></div>
+<div class="grd">data/holders.json holders 배열 길이 · 2026-12-15</div>
+</div>
+</div>
+<div class="grp"><h3><span>규칙</span><span>1</span></h3>
+<div class="cl" data-claim="C02">
+<div class="hd2">
+<span class="nm">텍스트는 CC BY 4.0(출처 표기), 이미지는 소장처 동의 필요 — 두 규칙을 코드로 분리</span>
+<span class="val">L2</span>
+<span class="bdg L2">L2</span>
+<span class="ogr">code</span>
+</div>
+<div class="ev"><a href="https://github.com/changgi/holding-rights/blob/main/rights.js">https://github.com/changgi/holding-rights/blob/main/rights.js</a></div>
+
+</div>
+</div>
+<div class="grp"><h3><span>에이전트</span><span>1</span></h3>
+<div class="cl" data-claim="C03">
+<div class="hd2">
+<span class="nm">사이트 액션 3종을 페이지와 다리(bridge)가 같은 이름·같은 답으로 제공</span>
+<span class="val">3 액션</span>
+<span class="bdg L2">L2</span>
+<span class="ogr">code</span>
+</div>
+<div class="ev"><a href="https://github.com/changgi/holding-rights/blob/main/site-actions.js">https://github.com/changgi/holding-rights/blob/main/site-actions.js</a></div>
+<div class="grd">site-actions.js 의 name: 등록 수 · 2026-12-15</div>
+</div>
+</div>
+<div class="grp"><h3><span>검증</span><span>1</span></h3>
+<div class="cl" data-claim="C04">
+<div class="hd2">
+<span class="nm">회귀 테스트 7건 통과 · 실패 0건</span>
+<span class="val">7 테스트</span>
+<span class="bdg L2">L2</span>
+<span class="ogr">measured</span>
+</div>
+<div class="ev"><a href="https://github.com/changgi/holding-rights/blob/main/tests/rights.test.mjs">https://github.com/changgi/holding-rights/blob/main/tests/rights.test.mjs</a></div>
+<div class="grd">node --test tests/*.test.mjs 의 # pass 줄 · 2026-12-15</div>
+</div>
+</div>
+<div class="grp"><h3><span>판정 경계</span><span>1</span></h3>
+<div class="cl" data-claim="C05">
+<div class="hd2">
+<span class="nm">이 안내소는 소장처를 대신해 허락하지 않는다 — 조건만 말하고, 허락은 소장처에 묻는다</span>
+<span class="val">L2</span>
+<span class="bdg L2">L2</span>
+<span class="ogr">code</span>
+</div>
+<div class="ev"><a href="https://github.com/changgi/holding-rights/blob/main/data/holders.json">https://github.com/changgi/holding-rights/blob/main/data/holders.json</a></div>
+
+</div>
+</div>
+<div class="na"><b>측정불가</b> — 감점하지 않고 분리 표기<br>
+· 게시하지 않은 124곳의 조건 — 원문 확인 전 — 게시하지 않았다<br>
+· 다른 사이트가 이 네트워크를 부른 성공률(%) — 부르는 쪽 표본이 아직 1곳(판독 데스크)뿐<br>
+</div>
+<div class="lg"><span class="b"><i class="sw L1"></i>L1 자기선언</span><span class="b"><i class="sw L2"></i>L2 입증공개</span><span class="b"><i class="sw L3"></i>L3 제3자검증</span><span class="b">A~E = 근거·실측·검증 단계에서 계산</span><span class="b">AI 생성 0 · 코드 3 · 실측 2 · 혼합 0</span></div>
+</section>
+  <div class="trust-notes">
+    <p><strong>0바이트인 곳을 0바이트라고 씁니다.</strong> 인용 조건 검사는 이 브라우저의 코드가 하고 서버로 나가는 요청이 없습니다. 에이전트 대화만 방문자가 고른 제공자로 나갑니다.</p>
+    <p><strong>모르는 것은 모른다고 적습니다.</strong> 데이터셋 131곳 가운데 7곳만 게시했습니다. 나머지 124곳은 «조건이 없다»가 아니라 «아직 원문을 확인하지 않았다»입니다.</p>
+  </div>
+
+  <h3 id="retractions">철회·보류 기록</h3>
+  <p class="trust-lede">
+    다시 읽어 고친 것과 아직 확정하지 않은 것을 같이 공개합니다 —
+    <strong>재검토 3건 — 보류 1 · 수정 2 · 철회 0</strong>.
+    사람이 확인하기 전에는 «철회»로 올리지 않습니다.
+  </p>
+  <div class="trust-table">
+    <table>
+      <thead><tr><th>항목</th><th>이전</th><th>현재</th><th>사유</th><th>확인일</th></tr></thead>
+      <tbody>
+        <tr><td><code>R-01</code> 다른 사이트가 부르는 네트워크 주소 `https://holding-rights.vercel.app/holding_rights`</td><td>확실(README·.well-known 에 공개 주소로 기재)</td><td><strong>수정</strong></td><td>실제로는 404 였다. 확장자 없는 사본을 배포하고 vercel.json rewrite 를 더해 같은 주소가 네트워크 정의를 돌려주게 고쳤다 — 부를 수 없는 주소를 공개 주소로 적어 둔 것이 잘못이었다.</td><td>2026-12-15</td></tr>
+        <tr><td><code>R-02</code> «CC BY 4.0 이면 문서 이미지도 실을 수 있다»로 읽히던 표기</td><td>확실</td><td><strong>수정</strong></td><td>CC BY 4.0 은 판독·번역·해제 텍스트에만 적용된다. 이미지는 소장처 동의가 필요하고 이 안내소는 그 동의를 대신하지 않는다 — 화면에서 두 규칙을 분리하고 판정을 코드로 고정했다.</td><td>2026-12-15</td></tr>
+        <tr><td><code>R-03</code> 데이터셋 131곳 가운데 7곳만 게시한 상태</td><td>게시(7곳)</td><td><strong>보류</strong></td><td>나머지 124곳의 이용 조건은 원문을 확인하지 않아 게시하지 않았다. «조건이 없다»가 아니라 «아직 확인하지 않았다»이므로 화면과 라벨에 그대로 적는다.</td><td>2026-12-15</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="trust-links">
+    <a href="docs/retracted.md">철회 기록 원문 (retracted.md)</a>
+    <a href="docs/fact-label.md">라벨 원문 (fact-label.md)</a>
+    <a href="docs/claims.json">claim 목록 (claims.json)</a>
   </p>
 </section>
 
