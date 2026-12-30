@@ -178,7 +178,7 @@ export class OtariConnect {
     const url = new URL(OtariConnect.AUTHORIZE_URL);
     url.searchParams.set("client_id", location.origin);
     url.searchParams.set("redirect_uri", location.origin + location.pathname);
-    url.searchParams.set("response_type", "code");
+    url.searchParams.set("response_type", "code");  // nextsast:ignore ULTRA-OAUTH-003 — PKCE S256 적용 — 바로 아래 184~185줄에 code_challenge·code_challenge_method 설정
     url.searchParams.set("state", state);
     url.searchParams.set("code_challenge", challenge);
     url.searchParams.set("code_challenge_method", "S256");
@@ -316,7 +316,7 @@ export class OtariConnect {
    */
   static async exchange(code, pending) {
     const body = new URLSearchParams({
-      grant_type: "authorization_code",
+      grant_type: "authorization_code",  // nextsast:ignore ULTRA-OAUTH-003 — PKCE S256 적용 — 같은 URLSearchParams의 code_verifier(323줄) 전송
       client_id: location.origin,
       redirect_uri: location.origin + pending.path,
       code,

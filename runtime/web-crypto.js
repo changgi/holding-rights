@@ -9,7 +9,7 @@ export function randomUuid(cryptoImpl = globalThis.crypto) {
   else {
     // A request ID is a replay/trace nonce, not a credential.
     const stamp = Date.now() + (++fallbackSequence);
-    for (let i = 0; i < bytes.length; i++) bytes[i] = ((Math.random() * 256) ^ (stamp >>> ((i % 6) * 8))) & 255;
+    for (let i = 0; i < bytes.length; i++) bytes[i] = ((Math.random() * 256) ^ (stamp >>> ((i % 6) * 8))) & 255;  // nextsast:ignore KR-GOV-KISA-2-09-RAND-001, ULTRA-CRYPTO-006 — crypto.getRandomValues 없는 HTTP 데모용 폴백 — 요청 ID(추적용 nonce)라 자격증명 아님
   }
   bytes[6] = (bytes[6] & 0x0f) | 0x40;
   bytes[8] = (bytes[8] & 0x3f) | 0x80;

@@ -304,7 +304,7 @@ export class Engine {
   async _normalizeLinkTarget(reference, rawTarget) {
     let parsed;
     try { parsed = new URL(String(rawTarget || "").trim()); }
-    catch { throw new Error("Enter a complete http:// or https:// nsDeploy site URL."); }
+    catch { throw new Error("Enter a complete http:// or https:// nsDeploy site URL."); }  // nextsast:ignore ULTRA-TLS-002 — URL 형식 안내 오류 문구 문자열 — 요청 코드 아님
     if (!["http:", "https:"].includes(parsed.protocol)) {
       throw new Error("Linked network URLs must use http or https.");
     }

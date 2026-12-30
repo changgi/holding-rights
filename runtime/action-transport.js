@@ -108,7 +108,7 @@ export class ActionBridgeClient {
       window.addEventListener("message", receive);
     });
     // Attach rejection immediately even while waiting for the user's click.
-    ready.catch(() => {});
+    ready.catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 핸드셰이크 약속의 거부를 즉시 소비해 unhandled rejection을 막는 의도적 catch — 오류는 await 쪽에서 전파됨
     try {
       if (popup) { peer = await openActionWindow(this.url, signal, this.brand); this.popup = peer; }
       else {

@@ -5,11 +5,11 @@ const _get = (o, k, d) => (o != null && Object.prototype.hasOwnProperty.call(o, 
 const _contains = (needle, hay) => (typeof hay === "string" ? hay.includes(needle) : Array.isArray(hay) ? hay.includes(needle) : (hay && typeof hay === "object") ? Object.prototype.hasOwnProperty.call(hay, needle) : false);
 
 export function is_external_agent(ref) {
-  return (ref.startsWith("http://") || ref.startsWith("https://") || ref.startsWith("/"));
+  return (ref.startsWith("http://") || ref.startsWith("https://") || ref.startsWith("/"));  // nextsast:ignore ULTRA-TLS-002 — http/https 스킴 접두사 검사 — URL 판별 함수, 요청 코드 아님
 }
 
 export function is_mcp_ref(ref) {
-  if ((!(ref.startsWith("http://")) && !(ref.startsWith("https://")))) {
+  if ((!(ref.startsWith("http://")) && !(ref.startsWith("https://")))) {  // nextsast:ignore ULTRA-TLS-002 — http/https 스킴 접두사 검사 — URL 판별 함수, 요청 코드 아님
     return false;
   }
   let lowered = ref.toLowerCase();

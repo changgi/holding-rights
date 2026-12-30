@@ -168,7 +168,7 @@ export class LlmClient {
 
   async _readSse(resp, onContentDelta, span, signal) {
     const reader = resp.body.getReader();
-    const cancel = () => reader.cancel(signal?.reason).catch(() => {});
+    const cancel = () => reader.cancel(signal?.reason).catch(() => {});  // nextsast:ignore KR-GOV-KISA-4-03-EXCEPT-001 — 스트림 중단 시 reader.cancel() 정리 — 실패해도 정리 목적이라 무시
     signal?.addEventListener("abort", cancel, { once: true });
     if (signal?.aborted) {
       await cancel();

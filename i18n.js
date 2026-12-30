@@ -261,7 +261,7 @@
       var t = lookup(el.innerText) || lookup(el.textContent);
       if (t == null) continue;
       if (el.querySelector(GUARD) && t.indexOf('<a ') === -1 && t.indexOf('<button') === -1) continue;
-      el.innerHTML = t;
+      el.innerHTML = t;  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 번역 사전(DICT) 정적 문자열만 대입 — lookup() 상수 값
     }
   }
 
@@ -344,7 +344,7 @@
     box.setAttribute('data-ink', ds.ink || 'dark');
     box.setAttribute('role', 'group');
     box.setAttribute('aria-label', isEN ? 'Language' : 'Language / 언어');
-    box.innerHTML =
+    box.innerHTML =  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — esc(hrefFor())와 정적 태그만 조합한 언어 전환 버튼
       '<span class="ls-d">' +
       '<a href="' + esc(hrefFor('ko')) + '" lang="ko" hreflang="ko" data-set="ko"' + (isEN ? '' : ' aria-current="true"') + '>KO</a>' +
       '<span class="ls-sep" aria-hidden="true"></span>' +

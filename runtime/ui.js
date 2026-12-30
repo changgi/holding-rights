@@ -472,9 +472,9 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     root.classList.add("ns-composed-app");
     root.dataset.nsLayout = "composed";
     root.dataset.dev = "false";
-    headerSlot.innerHTML = trustedHtml(headerHtml);
-    chatSlot.innerHTML = trustedHtml(chatHtml);
-    agentsSlot.innerHTML = trustedHtml(agentsHtml + devHtml);
+    headerSlot.innerHTML = trustedHtml(headerHtml);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — headerHtml은 escapeHtml(logo·brand·setupMessage·host)와 정적 태그만 조합
+    chatSlot.innerHTML = trustedHtml(chatHtml);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — chatHtml은 escapeHtml(title·setupMessage 등)과 정적 태그만 조합
+    agentsSlot.innerHTML = trustedHtml(agentsHtml + devHtml);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — agentsHtml·devHtml은 정적 문자열 상수
     if (settingsSlot) {
       // A theme can wrap the empty slot in native <details>/<summary> to choose
       // its own gear label and drawer placement. Otherwise the runtime supplies
@@ -483,9 +483,9 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       if (disclosure && root.contains(disclosure)) {
         disclosure.classList.add("ns-settings");
         if (needsByok) disclosure.open = true;
-        settingsSlot.innerHTML = trustedHtml(settingsBodyHtml);
+        settingsSlot.innerHTML = trustedHtml(settingsBodyHtml);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — settingsBodyHtml은 escapeHtml(providerLinksHtml)과 정적 상수만 조합
       } else {
-        settingsSlot.innerHTML = trustedHtml(settingsHtml);
+        settingsSlot.innerHTML = trustedHtml(settingsHtml);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — settingsHtml은 정적 래퍼 + settingsBodyHtml
       }
     }
     if (activitySlot) {
@@ -494,11 +494,12 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       activitySlot.replaceChildren();
       activitySlot.hidden = true;
     }
-    root.insertAdjacentHTML("beforeend", trustedHtml(modalHtml));
+    root.insertAdjacentHTML("beforeend", trustedHtml(modalHtml));  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — modalHtml은 정적 문자열 상수
     app = root;
   } else {
     root.removeAttribute("data-ns-layout");
-    root.innerHTML = trustedHtml(`
+    root.innerHTML = trustedHtml(  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 레이아웃 템플릿 — headerHtml·chatHtml·agentsHtml·devHtml 모두 escapeHtml 완료
+      `
       <div class="ns-app" data-dev="false">
         ${headerHtml}
         <main class="ns-main">${chatHtml}</main>
@@ -852,7 +853,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       const address = meta.address
         ? `<div class="ns-aaddr">${escapeHtml(meta.address).replace(/[/_]/g, "$&<wbr>")}</div>`
         : "";
-      el.innerHTML = trustedHtml(`<span class="ns-aicon">${escapeHtml(meta.icon)}</span>` +
+      el.innerHTML = trustedHtml(`<span class="ns-aicon">${escapeHtml(meta.icon)}</span>` +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — escapeHtml(meta.icon·label·role·st)만 보간
         `<div class="ns-ameta"><div class="ns-aname">${escapeHtml(meta.label)}</div><div class="ns-arole">${escapeHtml(meta.role)}</div>${address}</div>` +
         `<span class="ns-adot" title="${escapeHtml(st)}"></span>`);
       el.addEventListener("click", () => openInspector(host));
@@ -923,7 +924,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     statusText.textContent = `Waiting for the ${info.reference} network URL…`;
     const el = document.createElement("div");
     el.className = "ns-msg bot ns-linker";
-    el.innerHTML = trustedHtml(
+    el.innerHTML = trustedHtml(  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — escapeHtml(info.reference)만 보간한 정적 폼
       `<div class="ns-linker-title">Link ${escapeHtml(info.reference)}</div>` +
       `<div class="ns-linker-sub">Enter the root URL of the nsDeploy site that provides this network.</div>` +
       `<form class="ns-linker-form"><input type="url" required placeholder="https://airline.example.com" aria-label="Target nsDeploy site URL">` +
@@ -937,19 +938,19 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       const target = input.value.trim();
       let host = "";
       try { host = new URL(target).host; } catch {}
-      if (!host) { input.setCustomValidity("Enter a complete http:// or https:// URL."); input.reportValidity(); return; }
+      if (!host) { input.setCustomValidity("Enter a complete http:// or https:// URL."); input.reportValidity(); return; }  // nextsast:ignore ULTRA-TLS-002 — URL 형식 안내 문구 문자열(Enter a complete http:// or https:// URL) — 요청 코드 아님
       input.setCustomValidity("");
       if (!nodeMeta.has(host)) {
         nodeMeta.set(host, { label: host, role: "linked partner network", icon: "🏢", kind: "remote", origin: new URL(target).origin });
         renderANodes();
       }
-      form.innerHTML = trustedHtml(`<div class="ns-consent-done">Linked to ${escapeHtml(host)}. Validating…</div>`);
+      form.innerHTML = trustedHtml(`<div class="ns-consent-done">Linked to ${escapeHtml(host)}. Validating…</div>`);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — escapeHtml(host)만 보간
       statusEl.classList.add("busy");
       statusText.textContent = `Validating ${host}…`;
       resolve(target);
     }, { once: true });
     el.querySelector("button.ghost").addEventListener("click", () => {
-      form.innerHTML = trustedHtml(`<div class="ns-consent-done">Linking cancelled.</div>`);
+      form.innerHTML = trustedHtml(`<div class="ns-consent-done">Linking cancelled.</div>`);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 문구 문자열
       statusText.textContent = "Continuing without that network…";
       resolve(null);
     }, { once: true });
@@ -967,7 +968,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     const cost = info.est?.costText ? ` (~${info.est.costText})` : "";
     const el = document.createElement("div");
     el.className = "ns-msg bot ns-consent";
-    el.innerHTML = trustedHtml(
+    el.innerHTML = trustedHtml(  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — escapeHtml(info.peerLabel·peerOrigin·tokens·cost·requestText)만 보간
       `<div class="ns-consent-title">🔗 Contact <b>${escapeHtml(info.peerLabel)}</b> on your behalf?</div>` +
       `<div class="ns-consent-sub">${escapeHtml(info.peerOrigin)}${tokens ? " · est. " + escapeHtml(tokens) + escapeHtml(cost) : ""}</div>` +
       (info.requestText ? `<div class="ns-consent-req">“${escapeHtml(info.requestText.slice(0, 140))}”</div>` : "") +
@@ -981,7 +982,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     el.querySelectorAll("button").forEach((b) =>
       b.addEventListener("click", () => {
         const d = b.dataset.d;
-        el.querySelector(".ns-consent-actions").outerHTML =
+        el.querySelector(".ns-consent-actions").outerHTML =  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 결과 문구(Declined/Allowed)뿐
           trustedHtml(`<div class="ns-consent-done">${d === "decline" ? "✕ Declined" : "✓ Allowed"}</div>`);
         statusEl.classList.add("busy");
         statusText.textContent = d === "decline" ? "Skipping that partner…" : `Contacting ${info.peerLabel}…`;
@@ -1000,7 +1001,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
     statusText.textContent = `Waiting for you to open ${label}…`;
     const el = document.createElement("div");
     el.className = "ns-msg bot ns-consent ns-action-window";
-    el.innerHTML = trustedHtml(
+    el.innerHTML = trustedHtml(  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — escapeHtml(label·host)만 보간
       `<div class="ns-consent-title"><b>${escapeHtml(label)}</b> will open its own window, so you can check and finish this there.</div>` +
       `<div class="ns-consent-sub">Opens on ${escapeHtml(host)}</div>` +
       `<div class="ns-consent-actions">` +
@@ -1070,7 +1071,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       if (sess) instructions = sess.network.getAgentSpec(sess.network.findFrontMan())?.instructions?.trim() || "";
     }
     const acts = trace.events.filter((ev) => ev.phase !== "update" && (ev.origin === host || ev.peerOrigin === host)).map(friendlyActivity).filter(Boolean);
-    modalCard.innerHTML = trustedHtml(
+    modalCard.innerHTML = trustedHtml(  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — escapeHtml(meta.icon·label·role·address·instructions·acts)만 보간
       `<button class="ns-modal-close" title="Close">×</button>` +
       `<h4>${escapeHtml(meta.icon)} ${escapeHtml(meta.label)}</h4>` +
       `<div class="ns-mrole">${escapeHtml(meta.role)} · ${escapeHtml(meta.address || host)}</div>` +
@@ -1143,7 +1144,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
   // The Model field is optional only when every agent already has a model. Otherwise it
   // is marked required, like the API key.
   if (!everyAgentHasModel) {
-    root.querySelector("#ns-model-label").innerHTML = trustedHtml('Model <span aria-hidden="true">*</span>');
+    root.querySelector("#ns-model-label").innerHTML = trustedHtml('Model <span aria-hidden="true">*</span>');  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — 정적 문자열 상수
     modelEl.placeholder = "Enter a model your provider supports";
     modelEl.required = true;
     modelEl.setAttribute("aria-required", "true");
@@ -1167,7 +1168,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
 
   const profileLabel = (p) => `${p.name || guessByokProfileName(p)}${p.model ? ` (${p.model})` : ""}`;
   const refreshProfileOptions = (selectedId = profileStore.selectedId) => {
-    profileEl.innerHTML = trustedHtml(`<option value="">Custom / unsaved</option>` +
+    profileEl.innerHTML = trustedHtml(`<option value="">Custom / unsaved</option>` +  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — escapeHtml(p.id·profileLabel(p))만 보간
       profileStore.profiles.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(profileLabel(p))}</option>`).join(""));
     profileEl.value = profileStore.profiles.some((p) => p.id === selectedId) ? selectedId : "";
     deleteProfileBtn.disabled = !profileEl.value;
@@ -1668,25 +1669,25 @@ function renderWidget(container, spec, onSubmit, turnId) {
   if (spec.description) html += `<div class="ns-w-desc">${escapeHtml(spec.description)}</div>`;
 
   if (kind === "action") {
-    card.innerHTML = trustedHtml(html);
+    card.innerHTML = trustedHtml(html);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — renderWidget action 카드 — html은 escapeHtml(spec.icon·title·description)만 사용
     const button = document.createElement("button");
     button.className = "ns-w-btn"; button.textContent = spec.label || "Review action";
     button.onclick = () => submit(button.textContent, {});
     card.append(button);
   } else if (["report", "table", "chart", "html"].includes(kind)) {
-    card.innerHTML = trustedHtml(html);
+    card.innerHTML = trustedHtml(html);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — renderWidget report/table/chart/html — 머리 html은 escapeHtml, 본문은 renderSafeHtml·renderTable·renderChart
     const body = document.createElement("div");
     renderRichComponent(body, spec);
     card.append(body);
   } else if (kind === "confirm") {
     html += `<div class="ns-w-actions"><button class="ns-w-btn" data-act="confirm">${escapeHtml(spec.confirmLabel || "Confirm")}</button><button class="ns-w-btn ghost" data-act="cancel">${escapeHtml(spec.cancelLabel || "Cancel")}</button></div>`;
-    card.innerHTML = trustedHtml(html);
+    card.innerHTML = trustedHtml(html);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — renderWidget confirm — escapeHtml(spec.confirmLabel·cancelLabel)만 사용
     card.querySelector('[data-act="confirm"]').addEventListener("click", () => submit(spec.confirmText || spec.confirmLabel || "Confirm", { action: "confirm" }));
     card.querySelector('[data-act="cancel"]').addEventListener("click", () => submit(spec.cancelText || "Not yet, hold off.", { action: "cancel" }));
   } else if (kind === "choice") {
     html += `<div class="ns-w-choices">` + (spec.options || []).map((o, idx) =>
       `<button class="ns-w-choice" data-idx="${idx}"><div class="ns-w-ctitle">${escapeHtml(o.title || o.value || "")}</div>${o.subtitle ? `<div class="ns-w-csub">${escapeHtml(o.subtitle)}</div>` : ""}${o.meta ? `<div class="ns-w-cmeta">${escapeHtml(o.meta)}</div>` : ""}</button>`).join("") + `</div>`;
-    card.innerHTML = trustedHtml(html);
+    card.innerHTML = trustedHtml(html);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — renderWidget choice — escapeHtml(o.title·subtitle·meta)만 사용
     card.querySelectorAll(".ns-w-choice").forEach((b) => b.addEventListener("click", () => {
       const o = (spec.options || [])[+b.dataset.idx];
       submit(`${spec.choosePrefix || "I'll go with"}: ${o.title || o.value}`, { value: o.value ?? o.title });
@@ -1694,14 +1695,14 @@ function renderWidget(container, spec, onSubmit, turnId) {
   } else if (kind === "info") {
     html += `<div class="ns-w-fields">` + Object.entries(spec.fields || {}).map(([k, v]) =>
       `<div class="ns-w-field"><span class="ns-w-fk">${escapeHtml(k)}</span><span class="ns-w-fv">${escapeHtml(String(v))}</span></div>`).join("") + `</div>`;
-    card.innerHTML = trustedHtml(html);
+    card.innerHTML = trustedHtml(html);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — renderWidget info — escapeHtml(k·v)만 사용
   } else { // form
     const props = (spec.schema && spec.schema.properties) || {};
     const required = (spec.schema && spec.schema.required) || [];
     const entries = Object.entries(props);
     html += `<form class="ns-w-form">` + entries.map(([key, f], i) => renderField("f" + i, key, f, required.includes(key))).join("") +
       `<div class="ns-w-actions"><button type="submit" class="ns-w-btn">${escapeHtml(spec.submitLabel || "Submit")}</button></div></form>`;
-    card.innerHTML = trustedHtml(html);
+    card.innerHTML = trustedHtml(html);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — renderWidget form — escapeHtml(spec.submitLabel) + renderField(escapeHtml)
     entries.forEach(([key, field], i) => {
       const control = card.querySelector(`[data-field="f${i}"]`) || card.querySelector(`input[name="f${i}"]`);
       if (!control) return;
@@ -1784,7 +1785,7 @@ function renderNodes(el, net, activeAgents, activeOrigins = new Set()) {
   const top = [];
   if (front) top.push(`<li>${node(front)}</li>`);
   for (const n of specByName.keys()) if (isAgent(n) && !rendered.has(n)) top.push(`<li>${node(n)}</li>`);  // orphans
-  el.innerHTML = trustedHtml(`<ul class="ns-tree">${top.join("")}</ul>`);
+  el.innerHTML = trustedHtml(`<ul class="ns-tree">${top.join("")}</ul>`);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — node()/box()가 escapeHtml로 감싼 트리 HTML만 조합
 }
 
 function rowLabel(ev) {
@@ -1824,7 +1825,7 @@ function addRow(rows, ev, marker) {
   div.className = `ns-row k-${ev.kind}` + (ev.status === "error" ? " status-error" : "");
   if (ev.id) div.dataset.id = ev.id;
   const json = detailJson(ev);
-  div.innerHTML = trustedHtml(`<div class="ns-line">${rowLabel(ev)}</div>` + (json ? `<pre style="display:none">${escapeHtml(json)}</pre>` : ""));
+  div.innerHTML = trustedHtml(`<div class="ns-line">${rowLabel(ev)}</div>` + (json ? `<pre style="display:none">${escapeHtml(json)}</pre>` : ""));  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — rowLabel(ev)과 escapeHtml(json)만 조합 — rowLabel 내부 escapeHtml
   if (json) {
     div.addEventListener("click", () => {
       const pre = div.querySelector("pre");
@@ -1843,7 +1844,7 @@ function updateRow(rows, ev) {
   if (ev.status === "error") existing.classList.add("status-error");
   const ms = ev.durationMs != null ? ` <span class="ns-meta">· ${Math.round(ev.durationMs)}ms</span>` : "";
   const err = ev.error ? ` <span class="ns-meta" style="color:#dc2626">· ${escapeHtml(ev.error)}</span>` : "";
-  existing.querySelector(".ns-line").innerHTML = trustedHtml(rowLabel(ev) + ms + err);
+  existing.querySelector(".ns-line").innerHTML = trustedHtml(rowLabel(ev) + ms + err);  // nextsast:ignore KR-GOV-KISA-1-04-XSS-001 — rowLabel(ev)·숫자 ms·escapeHtml(err)만 조합
   const json = detailJson(ev);
   if (json) {
     let pre = existing.querySelector("pre");
