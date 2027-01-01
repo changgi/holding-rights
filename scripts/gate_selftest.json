@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "_note": "게이트 결함 주입 자기시험 스펙 — holding-rights. '결함이 있을 때 빨강 / 없을 때 초록'을 한 쌍으로 둔다. 실행: python3 scripts/gate_selftest.py (scripts/ 기준 ../ 가 저장소 뿌리). 게이트는 소장처 권리 규칙 엔진·사이트 액션 단위 시험(tests/rights.test.mjs — 7개, node --test).",
+  "root": "..",
+  "timeout": 120,
+  "cases": [
+    {
+      "id": "clean-tests",
+      "why": "망가뜨리지 않은 상태에서 권리 엔진·사이트 액션 단위 시험 7개가 초록인가",
+      "mutations": [],
+      "gate": "node --test tests/rights.test.mjs",
+      "expect": {
+        "exit": "zero"
+      }
+    },
+    {
+      "id": "image-consent-bypassed",
+      "why": "이미지 이용에 소장처 동의가 필요하다는 판정(wantsImage → consent-needed)을 빼면(이미지를 동의 없이 허용하는 회귀) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "rights.js",
+          "find": "    const verdict = wantsImage ? \"consent-needed\" : \"text-only\";",
+          "replace": "    const verdict = \"text-only\";"
+        }
+      ],
+      "gate": "node --test tests/rights.test.mjs",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "unpublished-holder-allowed",
+      "why": "게시하지 않은 소장처 조회를 ok:false 로 거절하지 않게 되면(게시하지 않은 소장처를 지어내는 회귀) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "rights.js",
+          "find": "        ok: false,\n        reason: L(\n          `이 안내소가 게시하지 않은 소장처입니다:",
+          "replace": "        ok: true,\n        reason: L(\n          `이 안내소가 게시하지 않은 소장처입니다:"
+        }
+      ],
+      "gate": "node --test tests/rights.test.mjs",
+      "expect": {
+        "exit": "nonzero"
+      }
+    },
+    {
+      "id": "credit-line-dropped",
+      "why": "출처 표기(creditLine) 템플릿 적용을 빼면(소장처 출처 표기 누락 회귀) 단위 시험이 멈추는가",
+      "mutations": [
+        {
+          "file": "rights.js",
+          "find": "    return Rights.creditTemplate().replace(\"{holder}\", name);",
+          "replace": "    return name;"
+        }
+      ],
+      "gate": "node --test tests/rights.test.mjs",
+      "expect": {
+        "exit": "nonzero"
+      }
+    }
+  ]
+}

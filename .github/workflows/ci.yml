@@ -27,6 +27,9 @@ jobs:
       - name: 단위 시험
         run: node --test tests/rights.test.mjs
 
+      - name: 게이트 자기시험 (결함 주입 — 실제로 멈추는가)
+        run: python3 scripts/gate_selftest.py
+
       - name: 시크릿 스캔 (gitleaks)
         uses: gitleaks/gitleaks-action@v2
         env:
